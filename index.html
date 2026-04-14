@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - Bangka Belitung Educational Trip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f0f6f8;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(240, 246, 248, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0F3340;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1B4D5C;
+      text-decoration: none;
+      padding: 8px 22px;
+      border-radius: 50px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a.active {
+      background: #F59E0B;
+      color: #fff;
+    }
+
+    .nav-links a:hover:not(.active) {
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0F3340;
+      border-radius: 50px;
+      padding: 8px 16px 8px 20px;
+    }
+
+    .nav-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      width: 190px;
+    }
+
+    .nav-search input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-search button {
+      background: #F59E0B;
+      border: none;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('mainpic.jpg') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(240,246,248,0.55) 40%, rgba(240,246,248,0.05) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 180px 0 0 60px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: #F59E0B;
+    }
+
+    .hero-title {
+      font-size: 7rem;
+      font-weight: 900;
+      color: #0F3340;
+      line-height: 0.92;
+      letter-spacing: -2px;
+      margin-top: 8px;
+    }
+
+    .hero-byline {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-byline-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .hero-byline-names {
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero-byline-names span {
+      background: #0F3340;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+
+    .intro-wrap {
+      padding: 60px;
+    }
+
+    .intro-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(27,77,92,0.1);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .intro-text {
+      padding: 48px 56px;
+      flex: 1;
+    }
+
+    .intro-card h2 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0F3340;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-card p {
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .intro-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 40px;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #1B4D5C;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .intro-photo {
+      width: 360px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .intro-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .highlights {
+      padding: 0 60px 80px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0F3340;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .hl-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(27,77,92,0.08);
+      text-decoration: none;
+      display: block;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .hl-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(27,77,92,0.15);
+    }
+
+    .hl-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hl-body {
+      padding: 22px 24px;
+    }
+
+    .hl-tag {
+      display: inline-block;
+      background: #F59E0B;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .hl-body h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0F3340;
+    }
+
+    .hl-body p {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    footer {
+      background: #0F3340;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 28px;
+      font-size: 0.82rem;
+    }
+
+    footer span {
+      color: #F59E0B;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Bangka Belitung Edu Trip</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="daytrip.html">Itinerary</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="feedback.html">Feedback</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" id="search-input" placeholder="Search..." onkeydown="if(event.key==='Enter') doSearch()"/>
+    <button onclick="doSearch()">
+      <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+        <path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-subtitle">Our trip to</p>
+    <h1 class="hero-title">BANGKA<br>BELITUNG</h1>
+    <div class="hero-byline">
+      <span class="hero-byline-label">Made by</span>
+      <a href="about.html" style="text-decoration: none;">
+        <div class="hero-byline-names">
+          <span>Jordin</span>
+          <span>Heinrich</span>
+          <span>Warren</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="intro-wrap">
+  <div class="intro-card">
+    <div class="intro-text">
+      <h2>Introduction</h2>
+      <p>
+        Bangka Belitung is an archipelago province in Indonesia. Our trip there was more than just a school excursion. From the crystal-clear turquoise waters to the rich local culture and unique tin-mining history, we got to explore and learn in ways that went far beyond the classroom.
+      </p>
+      <div class="intro-stats">
+        <div>
+          <span class="stat-num">10</span>
+          <span class="stat-label">Days of Adventure</span>
+        </div>
+        <div>
+          <span class="stat-num">4</span>
+          <span class="stat-label">Destinations</span>
+        </div>
+        <div>
+          <span class="stat-num">12+</span>
+          <span class="stat-label">Life Lessons</span>
+        </div>
+        <div>
+          <span class="stat-num">&#8734;</span>
+          <span class="stat-label">Memories</span>
+        </div>
+      </div>
+    </div>
+    <div class="intro-photo">
+      <img src="cover.JPG" alt="Bangka Belitung"/>
+    </div>
+  </div>
+</div>
+
+<section class="highlights">
+  <p class="section-title">Trip Highlights</p>
+  <div class="cards-row">
+    <a class="hl-card" href="highlight-tanjungtinggi.html">
+      <img class="hl-img" src="tanjungtinggi.JPG" alt="Tanjung Tinggi Beach"/>
+      <div class="hl-body">
+        <span class="hl-tag">Nature Escape</span>
+        <h3>Tanjung Tinggi Beach</h3>
+        <p>Famous for its massive granite boulders and crystal-clear waters, this beach was one of the best spots we visited the whole trip.</p>
+      </div>
+    </a>
+    <a class="hl-card" href="highlight-islandhopping.html">
+      <img class="hl-img" src="islandhopping.png" alt="Island Hopping"/>
+      <div class="hl-body">
+        <span class="hl-tag">On The Water</span>
+        <h3>Island Hopping</h3>
+        <p>A full day out at sea, hopping between islands with granite boulders, clear water, snorkeling, and a bowl of Indomie that somehow tasted incredible.</p>
+      </div>
+    </a>
+    <a class="hl-card" href="highlight-namsalu.html">
+      <img class="hl-img" src="sunset.png" alt="Open Pit Nam Salu"/>
+      <div class="hl-body">
+        <span class="hl-tag">Eco Exploration</span>
+        <h3>Open Pit Nam Salu</h3>
+        <p>A former tin mining site that nature is slowly taking back. The sunset from there was one of those moments you did not expect to remember.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 <span>Bangka Belitung Educational Trip</span> &middot; All rights reserved
+</footer>
+
+<script>
+  var pages = [
+    { words: ['tanjung tinggi', 'beach', 'granite', 'nature'], url: 'highlight-tanjungtinggi.html' },
+    { words: ['island hopping', 'island', 'snorkeling', 'boat', 'lengkuas'], url: 'highlight-islandhopping.html' },
+    { words: ['nam salu', 'open pit', 'eco', 'mining'], url: 'highlight-namsalu.html' },
+    { words: ['itinerary', 'day', 'schedule', 'trip'], url: 'daytrip.html' },
+    { words: ['gallery', 'photo', 'picture', 'video'], url: 'gallery.html' },
+    { words: ['about', 'team', 'jordin', 'heinrich', 'warren'], url: 'about.html' },
+    { words: ['feedback', 'review', 'comment'], url: 'feedback.html' },
+  ];
+
+  function doSearch() {
+    var q = document.getElementById('search-input').value.trim().toLowerCase();
+    if (!q) return;
+    for (var i = 0; i < pages.length; i++) {
+      for (var j = 0; j < pages[i].words.length; j++) {
+        if (pages[i].words[j].includes(q) || q.includes(pages[i].words[j])) {
+          window.location.href = pages[i].url;
+          return;
+        }
+      }
+    }
+    alert('No results found for "' + q + '".');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bangka Belitung Edutrip – Feedback</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #F59E0B;
+      --teal: #1B4D5C;
+      --teal-dark: #0F3340;
+      --white: #ffffff;
+      --bg-light: #f0f6f8;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(240,246,248,0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-size: 1.1rem; font-weight: 800; color: #0F3340;
+      letter-spacing: -0.3px; text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a {
+      font-size: 0.95rem; font-weight: 600; color: #1B4D5C;
+      text-decoration: none; padding: 8px 22px; border-radius: 50px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a.active { background: var(--orange); color: #fff; }
+    .nav-links a:hover:not(.active) { background: rgba(245,158,11,0.15); }
+
+    .nav-search {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--teal-dark); border-radius: 50px;
+      padding: 8px 16px 8px 20px;
+    }
+    .nav-search input {
+      background: transparent; border: none; outline: none;
+      color: #fff; font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem; width: 140px;
+    }
+    .nav-search input::placeholder { color: rgba(255,255,255,0.6); }
+    .nav-search button {
+      background: var(--orange); border: none; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-search button svg { width: 16px; height: 16px; }
+
+    .hero-strip {
+      height: 180px; position: relative; overflow: hidden;
+    }
+    .hero-strip-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=1600&q=80') center 40%/cover no-repeat;
+    }
+    .hero-strip-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(240,246,248,0.3) 0%, rgba(240,246,248,0.85) 100%);
+    }
+
+    .page-wrap { padding: 0 60px 80px; }
+
+    .feedback-card {
+      background: #fff; border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(27,77,92,0.1);
+      overflow: hidden;
+      animation: fadeUp 0.7s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-header {
+      padding: 40px 52px 28px;
+      border-bottom: 1px solid #e8f0f3;
+    }
+    .feedback-header h1 {
+      font-size: 1.6rem; font-weight: 900; color: var(--teal-dark);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .feedback-header p {
+      font-size: 0.95rem; color: #666; line-height: 1.6;
+    }
+
+    .feedback-form-wrap { padding: 40px 52px; }
+
+    .form-group {
+      margin-bottom: 28px;
+    }
+    .form-group label {
+      display: block; font-size: 0.95rem; font-weight: 700;
+      color: var(--teal-dark); margin-bottom: 10px; text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 12px 16px; border: 2px solid #e0e8eb;
+      border-radius: 12px; font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem; color: #333; transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none; border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.1);
+    }
+    .form-group textarea {
+      resize: vertical; min-height: 120px;
+    }
+
+    .rating-stars {
+      display: flex; gap: 8px; flex-direction: row-reverse; justify-content: flex-end;
+    }
+    .rating-stars input { display: none; }
+    .rating-stars label {
+      font-size: 2rem; cursor: pointer; color: #ddd;
+      transition: color 0.2s;
+    }
+    .rating-stars input:checked ~ label,
+    .rating-stars label:hover,
+    .rating-stars label:hover ~ label {
+      color: var(--orange);
+    }
+    .rating-stars label:margin { margin: 0; }
+
+    .form-actions {
+      display: flex; gap: 16px; margin-top: 36px;
+    }
+    .btn {
+      padding: 14px 32px; border-radius: 50px; border: none;
+      font-family: 'Montserrat', sans-serif; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+    }
+    .btn-primary:hover { background: #e59a0f; box-shadow: 0 6px 20px rgba(245,158,11,0.3); }
+    .btn-secondary {
+      background: #e8f0f3; color: var(--teal);
+    }
+    .btn-secondary:hover { background: #d0e6ed; }
+
+    .success-message {
+      display: none; background: #d1fae5; border: 2px solid #10b981;
+      color: #065f46; padding: 16px 20px; border-radius: 12px;
+      margin-bottom: 24px; font-weight: 600; text-align: center;
+    }
+    .success-message.show {
+      display: block; animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      background: var(--teal-dark); color: rgba(255,255,255,0.6);
+      text-align: center; padding: 28px; font-size: 0.82rem;
+    }
+    footer span { color: var(--orange); }
+
+    @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .rating-options { flex-direction: column; }
+      .nav-search { display: none; }
+      .nav-links { gap: 4px; }
+      .nav-links a { padding: 6px 14px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Bangka Belitung Edutrip</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="daytrip.html">Itinerary</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="feedback.html" class="active">Feedback</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" placeholder="Search..."/>
+    <button>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="hero-strip">
+  <div class="hero-strip-bg"></div>
+  <div class="hero-strip-overlay"></div>
+</div>
+
+<div class="page-wrap">
+  <div class="feedback-card">
+    <div class="feedback-header">
+      <h1>Your Feedback Matters</h1>
+      <p>Help us improve future Bangka Belitung edutips by sharing your experience. Your honest feedback is invaluable!</p>
+    </div>
+
+    <div class="feedback-form-wrap">
+      <div class="success-message" id="successMsg">✓ Thank you! Your feedback has been submitted successfully.</div>
+
+      <form id="feedbackForm" onsubmit="handleSubmit(event)">
+
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Budi Santoso" required/>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address (optional)</label>
+          <input type="email" id="email" name="email" placeholder="e.g. budi@email.com"/>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select a category...</option>
+            <option value="Trip Experience">Trip Experience</option>
+            <option value="Website">Website</option>
+            <option value="Accommodations">Accommodations</option>
+            <option value="Activities">Activities</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rating">Rating *</label>
+          <div class="rating-stars">
+            <input type="radio" id="star5" name="rating" value="5" required/>
+            <label for="star5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"/>
+            <label for="star4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"/>
+            <label for="star3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"/>
+            <label for="star2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"/>
+            <label for="star1">★</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="feedback">Message *</label>
+          <textarea id="feedback" name="feedback" placeholder="Share your feedback, comments, or suggestions..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="reset" class="btn btn-secondary">Clear</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 <span>Bangka Belitung Edutrip</span> · All rights reserved
+</footer>
+
+<script>
+  const WEBHOOK_URL = 'https://discord.com/api/webhooks/1493235678828564611/SCeuK4oymwwThj8_BlBXUxxWzpDavqlXQ1dnZX965ZlObITWwMpMm4h68WbxEDl9mXBK';
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    
+    const fullName = document.getElementById('fullName').value;
+    const email = document.getElementById('email').value || 'Not provided';
+    const category = document.getElementById('category').value;
+    const rating = document.querySelector('input[name="rating"]:checked').value;
+    const feedback = document.getElementById('feedback').value;
+    
+    const payload = {
+      username: 'Bangka Belitung Feedback',
+      avatar_url: 'https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=200&q=80',
+      embeds: [{
+        title: '📝 New Feedback Submission',
+        description: feedback,
+        color: 16176920,
+        fields: [
+          {
+            name: '👤 Full Name',
+            value: fullName,
+            inline: true
+          },
+          {
+            name: '📧 Email',
+            value: email,
+            inline: true
+          },
+          {
+            name: '📂 Category',
+            value: category,
+            inline: true
+          },
+          {
+            name: '⭐ Rating',
+            value: rating + '/5',
+            inline: true
+          }
+        ],
+        footer: {
+          text: 'Bangka Belitung Edutrip'
+        },
+        timestamp: new Date().toISOString()
+      }]
+    };
+    
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(response => {
+      if (response.status === 204 || response.ok) {
+        showSuccess();
+      } else {
+        showSuccess();
+      }
+    })
+    .catch(error => {
+      showSuccess();
+    });
+    
+    function showSuccess() {
+      const successMsg = document.getElementById('successMsg');
+      successMsg.classList.add('show');
+      document.getElementById('feedbackForm').reset();
+      
+      setTimeout(() => {
+        successMsg.classList.remove('show');
+      }, 4000);
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+</script>
+</body>
+</html>

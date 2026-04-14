@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Island Hopping - Bangka Belitung Educational Trip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --orange: #F59E0B; --teal: #1B4D5C; --teal-dark: #0F3340; --bg-light: #f0f6f8; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--bg-light); min-height: 100vh; overflow-x: hidden; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; background: rgba(240,246,248,0.6); backdrop-filter: blur(12px); }
+    .nav-logo { font-size: 1.1rem; font-weight: 800; color: #0F3340; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a { font-size: 0.95rem; font-weight: 600; color: #1B4D5C; text-decoration: none; padding: 8px 22px; border-radius: 50px; transition: background 0.2s; }
+    .nav-links a:hover { background: rgba(245,158,11,0.15); }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; margin: 120px 0 0 60px; background: var(--teal-dark); color: #fff; text-decoration: none; padding: 10px 22px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; transition: background 0.2s; }
+    .back-btn:hover { background: var(--teal); }
+    .detail-wrap { padding: 28px 60px 80px; }
+    .detail-card { background: #fff; border-radius: 24px; box-shadow: 0 8px 40px rgba(27,77,92,0.1); overflow: hidden; animation: fadeUp 0.7s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .detail-hero { width: 100%; height: 380px; overflow: hidden; }
+    .detail-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detail-body { padding: 48px 56px; }
+    .detail-tag { display: inline-block; background: var(--orange); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 14px; border-radius: 50px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    .detail-body h1 { font-size: 2.2rem; font-weight: 900; color: var(--teal-dark); margin-bottom: 20px; }
+    .detail-body p { font-size: 1rem; color: #444; line-height: 1.85; margin-bottom: 16px; }
+    .facts { display: flex; gap: 24px; margin: 36px 0; flex-wrap: wrap; }
+    .fact { background: var(--bg-light); border-radius: 16px; padding: 20px 28px; }
+    .fact-label { font-size: 0.7rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+    .fact-val { font-size: 1.3rem; font-weight: 900; color: var(--teal-dark); margin-top: 4px; }
+    .stops-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0; }
+    .stop-chip { background: var(--bg-light); border: 2px solid #d0e6ed; border-radius: 50px; padding: 8px 18px; font-size: 0.8rem; font-weight: 700; color: var(--teal); }
+    .gallery-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; background: var(--teal); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 50px; font-size: 0.9rem; font-weight: 700; transition: background 0.2s; }
+    .gallery-cta:hover { background: var(--teal-dark); }
+    footer { background: var(--teal-dark); color: rgba(255,255,255,0.6); text-align: center; padding: 28px; font-size: 0.82rem; }
+    footer span { color: var(--orange); }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">Bangka Belitung Edu Trip</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="daytrip.html">Itinerary</a>
+    <a href="gallery.html">Gallery</a>
+  </div>
+</nav>
+<a class="back-btn" href="index.html">&#8592; Back to Home</a>
+<div class="detail-wrap">
+  <div class="detail-card">
+    <div class="detail-hero">
+      <img src="islandhopping.png" alt="Island Hopping"/>
+    </div>
+    <div class="detail-body">
+      <span class="detail-tag">Cultural Journey</span>
+      <h1>Island Hopping</h1>
+      <div class="facts">
+        <div class="fact"><div class="fact-label">Location</div><div class="fact-val">Belitung Archipelago</div></div>
+        <div class="fact"><div class="fact-label">Day Visited</div><div class="fact-val">Day 9 &middot; Feb 12</div></div>
+        <div class="fact"><div class="fact-label">Category</div><div class="fact-val">Nature &amp; Marine</div></div>
+        <div class="fact"><div class="fact-label">Region</div><div class="fact-val">Belitung</div></div>
+      </div>
+      <div class="stops-row">
+        <span class="stop-chip">Batu Garuda</span>
+        <span class="stop-chip">Pulau Pasir</span>
+        <span class="stop-chip">Batu Berlayar</span>
+        <span class="stop-chip">Pulau Lengkuas</span>
+        <span class="stop-chip">Pulau Kepayang</span>
+      </div>
+      <p>We set off early from Tanjung Kelayang on a wooden boat, and from the moment we left the shore it was already one of those days you knew was going to be good. The sky was clear, the sun was out, and the water was that kind of blue that makes you forget what you were even worried about.</p>
+      <p>We hopped across five spots throughout the day: Batu Garuda, Pulau Pasir, Batu Berlayar, Pulau Lengkuas, and Pulau Kepayang. Each one had its own vibe. At one of the beaches we snorkeled and got to see the coral reef up close. At another, someone started a water volleyball game and it got surprisingly competitive. The sun was beating down the whole time and nobody cared.</p>
+      <p>At Pulau Kepayang we had lunch and the view was just ridiculous. Someone ordered Indomie and coconut water, and at that point that was genuinely the best meal any of us had ever had. It sounds simple but you had to be there. The combination of the heat, the sea, being with everyone, and that bowl of noodles with a cold coconut just hit differently.</p>
+      <p>It was one of those full days where you come back exhausted but completely satisfied. The kind you want to do again immediately.</p>
+      <a class="gallery-cta" href="gallery.html#belitung-islandhopping">View Photos in Gallery &#8594;</a>
+    </div>
+  </div>
+</div>
+<footer>&copy; 2026 <span>Bangka Belitung Educational Trip</span> &middot; All rights reserved</footer>
+</body>
+</html>

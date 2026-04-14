@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - Bangka Belitung Educational Trip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f0f6f8;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(240, 246, 248, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0F3340;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1B4D5C;
+      text-decoration: none;
+      padding: 8px 22px;
+      border-radius: 50px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .page {
+      padding: 120px 60px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #F59E0B;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 48px;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 44px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 24px rgba(27,77,92,0.08);
+    }
+
+    .project-card h2 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0F3340;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .member-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(27,77,92,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 32px rgba(27,77,92,0.14);
+    }
+
+    .member-color-bar {
+      width: 100%;
+      height: 8px;
+    }
+
+    .member-body {
+      padding: 28px 28px 32px;
+    }
+
+    .member-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #0F3340;
+      margin-bottom: 4px;
+    }
+
+    .member-class {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .member-role {
+      display: inline-block;
+      background: #F59E0B;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .member-desc {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: #0F3340;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 28px;
+      font-size: 0.82rem;
+      margin-top: 60px;
+    }
+
+    footer span {
+      color: #F59E0B;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Bangka Belitung Edu Trip</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="daytrip.html">Itinerary</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="feedback.html">Feedback</a>
+  </div>
+</nav>
+
+<div class="page">
+  <p class="page-title">Made by</p>
+  <p class="page-subtitle">SMA Santa Laurensia &middot; Class of 2026 &middot; Group Project</p>
+
+  <div class="project-card">
+    <h2>About This Project</h2>
+    <p>
+      This website was made as a group project to document our 10-day educational trip to Bangka Belitung, Indonesia.
+      It covers our full itinerary, a photo and video gallery, and personal highlights from the journey.
+      The site was built using HTML, CSS, and JavaScript with no frameworks.
+    </p>
+  </div>
+
+  <div class="members-grid">
+
+    <div class="member-card">
+      <div class="member-color-bar" style="background: #F59E0B;"></div>
+      <div class="member-body">
+        <p class="member-name">Warren</p>
+        <p class="member-class">Class XII &middot; SMA Santa Laurensia</p>
+        <span class="member-role">Project Leader</span>
+        <p class="member-desc">Led the group from start to finish, made sure everyone was on track, and handled the overall direction of the project. Also contributed to web development throughout.</p>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <div class="member-color-bar" style="background: #1B4D5C;"></div>
+      <div class="member-body">
+        <p class="member-name">Jordin</p>
+        <p class="member-class">Class XII &middot; SMA Santa Laurensia</p>
+        <span class="member-role">Ideas and Content</span>
+        <p class="member-desc">Came up with the concepts and structure behind the site, wrote the content, and built the early prototypes that shaped how everything looked and felt. Also worked on the website itself.</p>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <div class="member-color-bar" style="background: #52b788;"></div>
+      <div class="member-body">
+        <p class="member-name">Heinrich</p>
+        <p class="member-class">Class XII &middot; SMA Santa Laurensia</p>
+        <span class="member-role">Web Developer</span>
+        <p class="member-desc">Focused on coding and building the website. Handled the layout, styling, and interactive parts of each page, and helped put everything together in the final version.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>&copy; 2026 <span>Bangka Belitung Educational Trip</span> &middot; All rights reserved</footer>
+
+</body>
+</html>

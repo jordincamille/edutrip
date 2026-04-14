@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery - Bangka Belitung Educational Trip</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f0f6f8;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(240, 246, 248, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0F3340;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1B4D5C;
+      text-decoration: none;
+      padding: 8px 22px;
+      border-radius: 50px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a.active {
+      background: #F59E0B;
+      color: #fff;
+    }
+
+    .nav-links a:hover:not(.active) {
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0F3340;
+      border-radius: 50px;
+      padding: 8px 16px 8px 20px;
+    }
+
+    .nav-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      width: 190px;
+    }
+
+    .nav-search input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-search button {
+      background: #F59E0B;
+      border: none;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-strip {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-strip-bg {
+      position: absolute;
+      inset: 0;
+      background: url('mainpic.jpg') center 60%/cover no-repeat;
+    }
+
+    .hero-strip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(240,246,248,0.3), rgba(240,246,248,0.85));
+    }
+
+    .page-wrap {
+      padding: 0 60px 80px;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(27,77,92,0.1);
+      overflow: hidden;
+    }
+
+    .gallery-header {
+      padding: 36px 52px 24px;
+      border-bottom: 1px solid #e8f0f3;
+    }
+
+    .gallery-header h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #0F3340;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    /* Region tab bar */
+    .region-tabs-wrap {
+      overflow-x: auto;
+    }
+
+    .region-tabs-wrap::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .region-tabs-wrap::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 2px;
+    }
+
+    .region-tabs {
+      display: flex;
+      gap: 8px;
+      width: max-content;
+    }
+
+    .region-tab {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e8f0f3;
+      color: #1B4D5C;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .region-tab:hover {
+      background: #F59E0B;
+      color: #fff;
+    }
+
+    .gallery-body {
+      padding: 0 52px 52px;
+    }
+
+    /* Region section */
+    .region-section {
+      margin-top: 52px;
+    }
+
+    .region-heading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e8f0f3;
+    }
+
+    .region-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #0F3340;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .region-day-range {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #888;
+      background: #e8f0f3;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-left: auto;
+    }
+
+    /* Location group */
+    .loc-group {
+      margin-bottom: 44px;
+    }
+
+    .loc-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .loc-label h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #1B4D5C;
+    }
+
+    .loc-pin {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #F59E0B;
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+
+    /* Photo grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .photo-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: #d0e6ed;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+
+    .photo-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 28px rgba(27,77,92,0.18);
+    }
+
+    .photo-item img,
+    .photo-item video {
+      width: 100%;
+      height: 200px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,51,64,0.78), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      pointer-events: none;
+    }
+
+    .photo-item:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .overlay-text h4 {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .overlay-text p {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 1px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10,26,32,0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 900px;
+      width: 92%;
+      padding-top: 52px;
+    }
+
+    .lightbox-inner img {
+      width: auto;
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 18px;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .lightbox-inner video {
+      width: 100%;
+      max-height: 80vh;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 8px;
+      right: 0;
+      background: #F59E0B;
+      border: none;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: calc(50% + 26px);
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.15);
+      border: none;
+      cursor: pointer;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lb-nav:hover {
+      background: #F59E0B;
+    }
+
+    .lb-prev { left: -54px; }
+    .lb-next { right: -54px; }
+
+    .lb-caption {
+      margin-top: 16px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .lb-caption h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .lb-caption p {
+      font-size: 0.82rem;
+      opacity: 0.7;
+      margin-top: 3px;
+    }
+
+    .lb-counter {
+      font-size: 0.72rem;
+      opacity: 0.5;
+      margin-top: 4px;
+    }
+
+    footer {
+      background: #0F3340;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 28px;
+      font-size: 0.82rem;
+    }
+
+    footer span {
+      color: #F59E0B;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Bangka Belitung Edu Trip</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="daytrip.html">Itinerary</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="feedback.html">Feedback</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" id="search-input" placeholder="Search gallery..." onkeydown="if(event.key==='Enter') doSearch()"/>
+    <button onclick="doSearch()">
+      <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+        <path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="hero-strip">
+  <div class="hero-strip-bg"></div>
+  <div class="hero-strip-overlay"></div>
+</div>
+
+<div class="page-wrap">
+  <div class="gallery-card">
+    <div class="gallery-header">
+      <h1>Gallery</h1>
+      <div class="region-tabs-wrap">
+        <div class="region-tabs">
+          <a class="region-tab" href="#jakarta">Jakarta</a>
+          <a class="region-tab" href="#bandung">Bandung</a>
+          <a class="region-tab" href="#bangka">Bangka</a>
+          <a class="region-tab" href="#belitung">Belitung</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-body">
+
+      <!-- JAKARTA -->
+      <div class="region-section" id="jakarta">
+        <div class="region-heading">
+          <h2>Jakarta</h2>
+          <span class="region-day-range">Day 1 &middot; Feb 4, 2026</span>
+        </div>
+
+        <div class="loc-group" id="jakarta-pralon">
+          <div class="loc-label"><span class="loc-pin">Factory Visit</span><h3>PT. Pralon</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Production Line" data-loc="PT. Pralon"><img src="pralon.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>Production Line</h4><p>PT. Pralon</p></div></div></div>
+            <div class="photo-item" data-title="Going into Factory" data-loc="PT. Pralon"><img src="pralonsam.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Going into Factory</h4><p>PT. Pralon</p></div></div></div>
+            <div class="photo-item" data-title="67" data-loc="PT. Pralon"><img src="67.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>67</h4><p>PT. Pralon</p></div></div></div>
+            <div class="photo-item" data-title="With a Friend" data-loc="PT. Pralon"><img src="cher.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>With a Friend</h4><p>PT. Pralon</p></div></div></div>
+            <div class="photo-item" data-title="Wearing The Helmets" data-loc="PT. Pralon" data-type="video"><video src="gettingready.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Wearing The Helmets</h4><p>PT. Pralon</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="jakarta-ui">
+          <div class="loc-label"><span class="loc-pin">University</span><h3>Universitas Indonesia (UI Salemba)</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="View" data-loc="UI Salemba"><img src="ui2.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>View</h4><p>UI Salemba</p></div></div></div>
+            <div class="photo-item" data-title="Campus Tour" data-loc="UI Salemba"><img src="ui1.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Campus Tour</h4><p>UI Salemba</p></div></div></div>
+            <div class="photo-item" data-title="Danau Kenanga" data-loc="UI Salemba"><img src="ui3.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Danau Kenanga</h4><p>UI Salemba</p></div></div></div>
+            <div class="photo-item" data-title="Candid Photo" data-loc="UI Salemba"><img src="ui4.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>Candid Photo</h4><p>UI Salemba</p></div></div></div>
+            <div class="photo-item" data-title="Group Picture" data-loc="UI Salemba"><img src="ui5.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Picture</h4><p>UI Salemba</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="jakarta-misc">
+          <div class="loc-label"><span class="loc-pin">Jakarta</span><h3>Other Moments</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="In Hotel Room" data-loc="Jakarta"><img src="hotelroom.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>In Hotel Room</h4><p>Jakarta</p></div></div></div>
+            <div class="photo-item" data-title="On The Bus" data-loc="Jakarta"><img src="onthebus.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>On The Bus</h4><p>Jakarta</p></div></div></div>
+            <div class="photo-item" data-title="Back in Jakarta" data-loc="Jakarta"><img src="backinjkt.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>Back in Jakarta</h4><p>Jakarta</p></div></div></div>
+            <div class="photo-item" data-title="In The Airport" data-loc="Jakarta"><img src="withtheroomies.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>In The Airport</h4><p>Jakarta</p></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANDUNG -->
+      <div class="region-section" id="bandung">
+        <div class="region-heading">
+          <h2>Bandung</h2>
+          <span class="region-day-range">Day 2-3 &middot; Feb 5-6, 2026</span>
+        </div>
+
+        <div class="loc-group" id="bandung-itb">
+          <div class="loc-label"><span class="loc-pin">University</span><h3>Institut Teknologi Bandung (ITB)</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Group Picture" data-loc="ITB"><img src="ITB.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Picture</h4><p>ITB</p></div></div></div>
+            <div class="photo-item" data-title="Run!" data-loc="ITB"><img src="arun.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Run!</h4><p>ITB</p></div></div></div>
+            <div class="photo-item" data-title="Indomaret Point" data-loc="ITB"><img src="indomaretpoint.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Indomaret Point</h4><p>ITB</p></div></div></div>
+            <div class="photo-item" data-title="With A Friend" data-loc="ITB"><img src="darlene.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>With A Friend</h4><p>ITB</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="bandung-unpar">
+          <div class="loc-label"><span class="loc-pin">Workshop</span><h3>UNPAR</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="UNPAR Garden" data-loc="UNPAR"><img src="unpargarden.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>UNPAR Garden</h4><p>UNPAR</p></div></div></div>
+            <div class="photo-item" data-title="UNPAR Garden" data-loc="UNPAR"><img src="unpargarden2.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>UNPAR Garden</h4><p>UNPAR</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="bandung-deakin">
+          <div class="loc-label"><span class="loc-pin">Workshop</span><h3>Deakin University Bandung</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Conversation About Math" data-loc="Deakin University" data-type="video"><video src="deakin2.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Conversation About Math</h4><p>Deakin University</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="bandung-misc">
+          <div class="loc-label"><span class="loc-pin">Bandung</span><h3>Other Moments</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Gas Station Point" data-loc="Bandung"><img src="gasstation.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Gas Station Point</h4><p>Bandung</p></div></div></div>
+            <div class="photo-item" data-title="The Girls" data-loc="Bandung"><img src="thegirls.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>The Girls</h4><p>Bandung</p></div></div></div>
+            <div class="photo-item" data-title="Games on The Bus" data-loc="Bandung" data-type="video"><video src="fungamesbus.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Games on The Bus</h4><p>Bandung</p></div></div></div>
+            <div class="photo-item" data-title="Elevator Picture" data-loc="Bandung"><img src="evelatorpic.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Elevator Picture</h4><p>Bandung</p></div></div></div>
+            <div class="photo-item" data-title="Playing Mafia" data-loc="Bandung" data-type="video"><video src="mafia.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Playing Mafia</h4><p>Bandung</p></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANGKA -->
+      <div class="region-section" id="bangka">
+        <div class="region-heading">
+          <h2>Bangka</h2>
+          <span class="region-day-range">Day 4-5 &middot; Feb 7-8, 2026</span>
+        </div>
+
+        <div class="loc-group" id="bangka-kaolin">
+          <div class="loc-label"><span class="loc-pin">Nature</span><h3>Kaolin Lake</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Lake Panorama" data-loc="Kaolin Lake, Bangka"><img src="kaolin.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Lake Panorama</h4><p>Kaolin Lake, Bangka</p></div></div></div>
+            <div class="photo-item" data-title="The Lake" data-loc="Kaolin Lake, Bangka"><img src="lake.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>The Lake</h4><p>Kaolin Lake, Bangka</p></div></div></div>
+            <div class="photo-item" data-title="Group Photo" data-loc="Kaolin Lake, Bangka"><img src="kaolingroup.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Photo</h4><p>Kaolin Lake, Bangka</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="bangka-misc">
+          <div class="loc-label"><span class="loc-pin">Bangka</span><h3>Other Moments</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Roommates" data-loc="Bangka"><img src="rommatess.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>Roommates</h4><p>Bangka</p></div></div></div>
+            <div class="photo-item" data-title="In The Airport" data-loc="Bangka"><img src="airport.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>In The Airport</h4><p>Bangka</p></div></div></div>
+            <div class="photo-item" data-title="Group Picture" data-loc="Bangka"><img src="boys.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Picture</h4><p>Bangka</p></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BELITUNG -->
+      <div class="region-section" id="belitung">
+        <div class="region-heading">
+          <h2>Belitung</h2>
+          <span class="region-day-range">Day 6-10 &middot; Feb 9-13, 2026</span>
+        </div>
+
+        <div class="loc-group" id="belitung-namsalu">
+          <div class="loc-label"><span class="loc-pin">Ecology</span><h3>Open Pit Nam Salu</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="OTW to Hike" data-loc="Open Pit Nam Salu"><img src="openpit.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>OTW to Hike</h4><p>Open Pit Nam Salu</p></div></div></div>
+            <div class="photo-item" data-title="Hiking Up" data-loc="Open Pit Nam Salu" data-type="video"><video src="hikingup.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Hiking Up</h4><p>Open Pit Nam Salu</p></div></div></div>
+            <div class="photo-item" data-title="Searching for Crystals" data-loc="Open Pit Nam Salu" data-type="video"><video src="crystals.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Searching for Crystals</h4><p>Open Pit Nam Salu</p></div></div></div>
+            <div class="photo-item" data-title="The Pit" data-loc="Open Pit Nam Salu"><img src="insidepit.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>The Pit</h4><p>Open Pit Nam Salu</p></div></div></div>
+            <div class="photo-item" data-title="Sunset" data-loc="Open Pit Nam Salu"><img src="sunset.png"/><div class="photo-overlay"><div class="overlay-text"><h4>Sunset</h4><p>Open Pit Nam Salu</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="belitung-peramun">
+          <div class="loc-label"><span class="loc-pin">Trekking</span><h3>Bukit Peramun</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Trekking Trail" data-loc="Bukit Peramun" data-type="video"><video src="bukit.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Trekking Trail</h4><p>Bukit Peramun</p></div></div></div>
+            <div class="photo-item" data-title="Hiking Up" data-loc="Bukit Peramun"><img src="walk.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Hiking Up</h4><p>Bukit Peramun</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="belitung-andrea">
+          <div class="loc-label"><span class="loc-pin">Museum</span><h3>Andrea Hirata Museum</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Solo" data-loc="Andrea Hirata Museum"><img src="laskar.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Solo</h4><p>Andrea Hirata Museum</p></div></div></div>
+            <div class="photo-item" data-title="Colorful" data-loc="Andrea Hirata Museum"><img src="andrea.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Colorful</h4><p>Andrea Hirata Museum</p></div></div></div>
+            <div class="photo-item" data-title="Exploring" data-loc="Andrea Hirata Museum"><img src="explore.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Exploring</h4><p>Andrea Hirata Museum</p></div></div></div>
+            <div class="photo-item" data-title="Friends" data-loc="Andrea Hirata Museum" data-type="video"><video src="candiddd.mov" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Friends</h4><p>Andrea Hirata Museum</p></div></div></div>
+            <div class="photo-item" data-title="Books" data-loc="Andrea Hirata Museum" data-type="video"><video src="books.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Books</h4><p>Andrea Hirata Museum</p></div></div></div>
+            <div class="photo-item" data-title="Collection" data-loc="Andrea Hirata Museum"><img src="museum.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Collection</h4><p>Andrea Hirata Museum</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="belitung-laskar">
+          <div class="loc-label"><span class="loc-pin">History</span><h3>Laskar Pelangi School</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="With Locals" data-loc="Laskar Pelangi School"><img src="laskarpelangi.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>With Locals</h4><p>Laskar Pelangi School</p></div></div></div>
+            <div class="photo-item" data-title="The Children" data-loc="Laskar Pelangi School" data-type="video"><video src="laskar.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>The Children</h4><p>Laskar Pelangi School</p></div></div></div>
+            <div class="photo-item" data-title="Group Photo" data-loc="Laskar Pelangi School"><img src="laskarrr.JPEG"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Photo</h4><p>Laskar Pelangi School</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="belitung-nyulo">
+          <div class="loc-label"><span class="loc-pin">Beach</span><h3>Tanjung Nyulo Beach</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Waves" data-loc="Tanjung Nyulo Beach" data-type="video"><video src="nyulo.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Waves</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+            <div class="photo-item" data-title="The Vibes" data-loc="Tanjung Nyulo Beach"><img src="vibez.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>The Vibes</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+            <div class="photo-item" data-title="Taking a Picture" data-loc="Tanjung Nyulo Beach"><img src="photo.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Taking a Picture</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+            <div class="photo-item" data-title="Collecting Stones" data-loc="Tanjung Nyulo Beach"><img src="stones.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Collecting Stones</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+            <div class="photo-item" data-title="In The Morning" data-loc="Tanjung Nyulo Beach" data-type="video"><video src="morning.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>In The Morning</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+            <div class="photo-item" data-title="The Evening" data-loc="Tanjung Nyulo Beach"><img src="sunsseet.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>The Evening</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+            <div class="photo-item" data-title="Having Fun" data-loc="Tanjung Nyulo Beach"><img src="sunsett.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Having Fun</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+            <div class="photo-item" data-title="Running in The Beach" data-loc="Tanjung Nyulo Beach" data-type="video"><video src="running.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Running in The Beach</h4><p>Tanjung Nyulo Beach</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="belitung-islandhopping">
+          <div class="loc-label"><span class="loc-pin">Island Hopping</span><h3>Batu Garuda &middot; Pulau Pasir &middot; Batu Berlayar &middot; Lengkuas &middot; Kepayang</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="On The Boat!" data-loc="Island Hopping" data-type="video"><video src="holypeak.MP4" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>PEEEAAAKKK</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Pulau Pasir" data-loc="Island Hopping"><img src="darlen.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Pulau Pasir</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Group Picture on The Boat" data-loc="Island Hopping"><img src="groupp.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Picture on The Boat</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Scenery" data-loc="Batu Berlayar"><img src="clearwater.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Scenery</h4><p>Batu Berlayar</p></div></div></div>
+            <div class="photo-item" data-title="Ocean" data-loc="Island Hopping"><img src="ocean.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Ocean</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Boat" data-loc="Island Hopping"><img src="boatt.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Boat</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Blues" data-loc="Island Hopping"><img src="bluewaters.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Blues</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="On The Boat" data-loc="Pulau Kepayang"><img src="bibiibi.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>On The Boat</h4><p>Pulau Kepayang</p></div></div></div>
+            <div class="photo-item" data-title="The Island" data-loc="Pulau Kepayang"><img src="island.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>The Island</h4><p>Pulau Kepayang</p></div></div></div>
+            <div class="photo-item" data-title="Fun on The Beach" data-loc="Pulau Pasir"><img src="funn.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Fun on The Beach</h4><p>Pulau Pasir</p></div></div></div>
+            <div class="photo-item" data-title="Group Photo" data-loc="Island Hopping"><img src="group3.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Photo</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="OTW to Boat" data-loc="Island Hopping" data-type="video"><video src="yeas.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>OTW to Boat</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Getting on the Boat" data-loc="Island Hopping" data-type="video"><video src="gettingonboat.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Getting on the Boat</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Chilling" data-loc="Island Hopping" data-type="video"><video src="chilling.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Chilling</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Walking" data-loc="Island Hopping" data-type="video"><video src="walking.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Walking</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Boats" data-loc="Island Hopping" data-type="video"><video src="boats.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Boats</h4><p>Island Hopping</p></div></div></div>
+            <div class="photo-item" data-title="Group Picture on The Boat" data-loc="Pulau Lengkuas"><img src="withfriends.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Picture on The Boat</h4><p>Pulau Lengkuas</p></div></div></div>
+            <div class="photo-item" data-title="On The Beach" data-loc="Pulau Lengkuas"><img src="onthebeach.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>On The Beach</h4><p>Pulau Lengkuas</p></div></div></div>
+            <div class="photo-item" data-title="The Beach" data-loc="Pulau Lengkuas"><img src="beaccchhhh.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>The Beach</h4><p>Pulau Lengkuas</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="belitung-goa">
+          <div class="loc-label"><span class="loc-pin">Exploration</span><h3>Goa Kelayang</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Group Picture" data-loc="Goa Kelayang"><img src="goa.jpg"/><div class="photo-overlay"><div class="overlay-text"><h4>Group Picture</h4><p>Goa Kelayang</p></div></div></div>
+            <div class="photo-item" data-title="Going into Cave" data-loc="Goa Kelayang" data-type="video"><video src="goaaa.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Going into Cave</h4><p>Goa Kelayang</p></div></div></div>
+            <div class="photo-item" data-title="Walking" data-loc="Goa Kelayang" data-type="video"><video src="walkingtocave.MOV" muted playsinline loop></video><span class="video-badge">Video</span><div class="photo-overlay"><div class="overlay-text"><h4>Walking</h4><p>Goa Kelayang</p></div></div></div>
+          </div>
+        </div>
+
+        <div class="loc-group" id="belitung-tanjungtinggi">
+          <div class="loc-label"><span class="loc-pin">Beach</span><h3>Tanjung Tinggi Beach</h3></div>
+          <div class="photo-grid">
+            <div class="photo-item" data-title="Volleyball on the Beach" data-loc="Tanjung Tinggi Beach"><img src="tanjungtinggi.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Volleyball on the Beach</h4><p>Tanjung Tinggi Beach</p></div></div></div>
+            <div class="photo-item" data-title="The View" data-loc="Tanjung Tinggi Beach"><img src="tanjungtinggg.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>The View</h4><p>Tanjung Tinggi Beach</p></div></div></div>
+            <div class="photo-item" data-title="Candid" data-loc="Tanjung Tinggi Beach"><img src="beacchh.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Candid</h4><p>Tanjung Tinggi Beach</p></div></div></div>
+            <div class="photo-item" data-title="Playing Volleyball" data-loc="Tanjung Tinggi Beach"><img src="volleyball.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Playing Volleyball</h4><p>Tanjung Tinggi Beach</p></div></div></div>
+            <div class="photo-item" data-title="Playing Volleyball 2" data-loc="Tanjung Tinggi Beach"><img src="vollley.JPG"/><div class="photo-overlay"><div class="overlay-text"><h4>Playing Volleyball 2</h4><p>Tanjung Tinggi Beach</p></div></div></div>
+          </div>
+        </div>
+
+      </div><!-- end belitung -->
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLb(event)">
+  <div class="lightbox-inner">
+    <button class="lb-close" onclick="closeLb()">&#10005;</button>
+    <button class="lb-nav lb-prev" onclick="lbNav(-1, event)">&#8592;</button>
+    <button class="lb-nav lb-next" onclick="lbNav(1, event)">&#8594;</button>
+    <img id="lb-img" src="" style="display:none"/>
+    <video id="lb-vid" controls style="display:none"></video>
+    <div class="lb-caption">
+      <h3 id="lb-title"></h3>
+      <p id="lb-desc"></p>
+      <p class="lb-counter" id="lb-counter"></p>
+    </div>
+  </div>
+</div>
+
+<footer>&copy; 2026 <span>Bangka Belitung Educational Trip</span> &middot; All rights reserved</footer>
+
+<script>
+  var allItems = [];
+  var currentIdx = 0;
+
+  // Build list of all photo/video items and attach click events
+  function buildIndex() {
+    allItems = Array.from(document.querySelectorAll('.photo-item'));
+    for (var i = 0; i < allItems.length; i++) {
+      (function(idx) {
+        allItems[idx].addEventListener('click', function() {
+          openLb(idx);
+        });
+      })(i);
+    }
+  }
+
+  function openLb(idx) {
+    currentIdx = idx;
+    var item = allItems[idx];
+    var isVideo = item.dataset.type === 'video' || !!item.querySelector('video');
+    var img = document.getElementById('lb-img');
+    var vid = document.getElementById('lb-vid');
+
+    if (isVideo) {
+      img.style.display = 'none';
+      vid.style.display = 'block';
+      vid.src = item.querySelector('video').src;
+      vid.play();
+    } else {
+      vid.style.display = 'none';
+      vid.pause();
+      img.style.display = 'block';
+      img.src = item.querySelector('img').src;
+    }
+
+    document.getElementById('lb-title').textContent = item.dataset.title || '';
+    document.getElementById('lb-desc').textContent = item.dataset.loc || '';
+    document.getElementById('lb-counter').textContent = (idx + 1) + ' / ' + allItems.length;
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function lbNav(dir, e) {
+    e.stopPropagation();
+    var next = (currentIdx + dir + allItems.length) % allItems.length;
+    openLb(next);
+  }
+
+  function closeLb(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lb-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lb-vid').pause();
+    }
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') lbNav(1, e);
+    if (e.key === 'ArrowLeft') lbNav(-1, e);
+    if (e.key === 'Escape') closeLb();
+  });
+
+  // Smooth scroll for region tabs
+  document.querySelectorAll('.region-tab').forEach(function(tab) {
+    tab.addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = document.querySelector(tab.getAttribute('href'));
+      if (target) {
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Scroll to anchor on page load (for links from itinerary)
+  window.addEventListener('DOMContentLoaded', function() {
+    buildIndex();
+    if (location.hash) {
+      setTimeout(function() {
+        var el = document.querySelector(location.hash);
+        if (el) {
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+        }
+      }, 200);
+    }
+  });
+
+  function doSearch() {
+    var q = document.getElementById('search-input').value.trim().toLowerCase();
+    if (!q) {
+      document.querySelectorAll('.photo-item').forEach(function(item) {
+        item.style.display = '';
+      });
+      return;
+    }
+    var found = false;
+    document.querySelectorAll('.photo-item').forEach(function(item) {
+      var text = (item.dataset.title + ' ' + item.dataset.loc).toLowerCase();
+      if (text.includes(q)) {
+        item.style.display = '';
+        found = true;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+    if (!found) alert('No items matched "' + q + '".');
+  }
+</script>
+
+</body>
+</html>
